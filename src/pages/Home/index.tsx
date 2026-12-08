@@ -35,12 +35,14 @@ const ListaGrid = styled.div`
 const Home = () => {
   const [restaurantes, setRestaurantes] = useState<RestauranteType[]>([])
 
-  useEffect(() => {
-    const endpoint = 'https://' + 'api-ebac.vercel.app/api/efood/restaurantes'
-    fetch(endpoint)
+      useEffect(() => {
+    const url = ['https://', 'api-ebac', '.vercel.app/api/efood/restaurantes'].join('')
+    fetch(url)
       .then((res) => res.json())
       .then((dados) => setRestaurantes(dados))
   }, [])
+
+
 
   return (
     <>

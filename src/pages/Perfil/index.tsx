@@ -67,11 +67,12 @@ const Perfil = () => {
   const [restaurante, setRestaurante] = useState<RestauranteType>()
 
   useEffect(() => {
-    const endpoint = 'https://' + `api-ebac.vercel.app/api/efood/restaurantes/${id}`
-    fetch(endpoint)
-      .then((res) => res.json())
-      .then((dados) => setRestaurante(dados))
-  }, [id])
+  const url = ['https://', 'api-ebac', `.vercel.app/api/efood/restaurantes/${id}`].join('')
+  fetch(url)
+    .then((res) => res.json())
+    .then((dados) => setRestaurante(dados))
+}, [id])
+
 
   if (!restaurante) {
     return <Container>Carregando...</Container>
