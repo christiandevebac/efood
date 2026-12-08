@@ -43,15 +43,27 @@ const BotaoAdicionar = styled.button`
 
 type Props = {
   prato: Prato
+  aoClicar: () => void
 }
 
-const ProdutoCard = ({ prato }: Props) => (
-  <Card>
-    <img src={prato.foto} alt={prato.nome} />
-    <h4>{prato.nome}</h4>
-    <p>{prato.descricao}</p>
-    <BotaoAdicionar type="button">Adicionar ao carrinho</BotaoAdicionar>
-  </Card>
-)
+const ProdutoCard = ({ prato, aoClicar }: Props) => {
+  const getDescricao = (texto: string) => {
+    if (texto.length > 165) {
+      return texto.slice(0, 162) + '...'
+    }
+    return texto
+  }
+
+  return (
+    <Card>
+      <img src={prato.foto} alt={prato.nome} />
+      <h4>{prato.nome}</h4>
+      <p>{getDescricao(prato.descricao)}</p>
+      <BotaoAdicionar type="button" onClick={aoClicar}>
+        Mais detalhes
+      </BotaoAdicionar>
+    </Card>
+  )
+}
 
 export default ProdutoCard
