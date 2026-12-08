@@ -26,9 +26,13 @@ const carrinhoSlice = createSlice({
     },
     close: (state) => {
       state.isOpen = false
+    },
+    clear: (state) => {
+      state.items = []
     }
   }
 })
 
-export const { add, remove, open, close } = carrinhoSlice.actions
+export const { add, remove, open, close, clear } = carrinhoSlice.actions
 export default carrinhoSlice.reducer
+
