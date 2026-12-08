@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { MouseEvent, useEffect, useState } from 'react'
+
 import { useDispatch, useSelector } from 'react-redux'
 import { Link, useParams } from 'react-router-dom'
 import styled from 'styled-components'
@@ -214,7 +215,7 @@ const Perfil = () => {
 
       {pratoSelecionado && (
         <ModalOverlay onClick={() => setPratoSelecionado(null)}>
-          <ModalConteudo onClick={(e) => e.stopPropagation()}>
+          <ModalConteudo onClick={(e: MouseEvent) => e.stopPropagation()}>
             <BotaoFechar type="button" onClick={() => setPratoSelecionado(null)}>
               ✕
             </BotaoFechar>
@@ -235,6 +236,7 @@ const Perfil = () => {
           </ModalConteudo>
         </ModalOverlay>
       )}
+      
 
       <Footer />
     </>
